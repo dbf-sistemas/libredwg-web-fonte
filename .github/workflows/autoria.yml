@@ -1,0 +1,36 @@
+# DBF NEXUS - CI do repositorio publico do codigo-fonte GPL (pendencia E-18).
+# Autoria: DBF Sistemas. Vai para .github/workflows/autoria.yml daquele
+# repositorio, com o scripts/autoria.mjs copiado para .github/autoria.mjs.
+#
+# Decisao G5-5 do Gate 5: nenhum nome de pessoa nos arquivos, e todo commit e
+# toda tag com o autor "DBF Sistemas". Actions fixadas por commit, como no CI
+# deste repositorio (norma de seguranca, secao 8).
+
+name: Autoria
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  autoria:
+    name: Autoria DBF Sistemas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+
+      - name: Nenhum nome de pessoa em arquivo, commit ou tag
+        run: node .github/autoria.mjs --commits "DBF Sistemas" .
